@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <title>Marvel Ranker</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js?v=backup"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">M</span> Marvel <strong>Ranker</strong></div>
+    <div class="count"><span aria-hidden="true"></span><output id="votes">0</output> votes cast</div>
+  </header>
+  <main class="dashboard">
+    <div class="leaderboard-column">
+      <aside class="board" aria-labelledby="board-title">
+        <div class="board-header">
+          <h2 id="board-title">Leaderboard</h2>
+          <p id="project-count"></p>
+        </div>
+        <div class="filters" id="filters" aria-label="Filter leaderboard"></div>
+        <label class="active-filter"><input id="active-filter" type="checkbox" checked> Active <small>Uncheck to hide retired titles</small></label>
+        <ol id="leaderboard" aria-label="Project rankings"></ol>
+        <div class="board-footer"><span class="info" aria-hidden="true">i</span> Hover or select a title for details</div>
+        <div class="plot-control">
+          <button type="button" id="show-plot" aria-expanded="false" aria-controls="rating-plot">Elo vs. Rotten Tomatoes</button>
+          <div id="rating-plot" class="rating-plot" hidden>
+            <canvas width="760" height="520" role="img" aria-label="Scatterplot of Elo rating versus Rotten Tomatoes critic score"></canvas>
+            <p id="plot-note"></p>
+          </div>
+        </div>
+      </aside>
+      <section id="convergence-plot" aria-labelledby="convergence-title">
+        <h2 id="convergence-title">Ranking convergence</h2>
+        <canvas width="760" height="520" role="img" aria-label="Average rank movement by votes cast"></canvas>
+        <p id="convergence-note"></p>
+      </section>
+    </div>
+    <section class="arena" aria-labelledby="prompt">
+      <div class="arena-header">
+        <h1 id="prompt">Which one wins<span>?</span></h1>
+        <p>Pick your favorite MCU project in this matchup.</p>
+      </div>
+      <div class="matchup" id="matchup"></div>
+      <div class="alternatives">
+        <button type="button" id="equal"><span aria-hidden="true">=</span> Equal</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </section>
+  </main>
+  <footer class="footer">
+    <span>Personal rankings are saved in this browser.</span>
+    <div class="backup-actions">
+      <button type="button" id="export-ranking">Export ranking</button>
+      <button type="button" id="import-ranking">Import ranking</button>
+      <input type="file" id="ranking-file" accept=".json,application/json" hidden>
+      <button type="button" id="reset-ranking">Reset ranking</button>
+    </div>
+    <a href="https://editorial.rottentomatoes.com/guide/all-marvel-cinematic-universe-movies-ranked/" target="_blank" rel="noopener">Critic scores from Rotten Tomatoes ↗</a>
+  </footer>
+  <div id="preview" class="preview" hidden></div>
+</body>
+</html>
